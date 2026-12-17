@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Chấm Điểm Bộ Phận — KDL Làng Xanh</title>
+  <link rel="icon" type="image/png" href="./assets/img/logo-lang-xanh.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="./assets/css/custom.css" />
+</head>
+<body data-page="departments" class="bg-slate-50 text-slate-900 antialiased">
+
+  <div class="min-h-screen md:flex">
+    <!-- SIDEBAR (PC >= md) -->
+    <aside class="hidden md:flex md:flex-col md:w-64 md:fixed md:inset-y-0 bg-white border-r border-slate-200 z-30">
+      <div class="px-5 py-4 border-b border-slate-100">
+        <a href="./index.html" class="block">
+          <img src="./assets/img/logo-lang-xanh.png" alt="Logo KDL Làng Xanh" class="h-12 w-auto object-contain" />
+          <p class="text-[11px] text-slate-500 font-semibold mt-1.5">Chấm điểm vận hành • Google Sheets</p>
+        </a>
+      </div>
+
+      <nav class="flex-1 p-3.5 space-y-1.5" aria-label="Điều hướng chính">
+        <a href="./index.html" class="nav-link-desktop flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-50 transition">
+          <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+          </svg>
+          <span>Tổng quan</span>
+        </a>
+
+        <a href="./camera.html" class="nav-link-desktop flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-50 transition">
+          <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
+          </svg>
+          <span>Chấm 16 Camera</span>
+        </a>
+
+        <a href="./departments.html" class="nav-link-desktop is-active flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm text-slate-700 hover:bg-slate-50 transition">
+          <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
+          </svg>
+          <span>Chấm Bộ Phận</span>
+        </a>
+      </nav>
+
+      <div class="p-4 border-t border-slate-100 space-y-2.5">
+        <button type="button" data-connection-badge class="w-full justify-center"></button>
+        <p class="text-[11px] text-slate-400 text-center">Bấm nhãn trên để cấu hình API</p>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <div class="flex-1 md:pl-64 flex flex-col min-h-screen">
+      <!-- TOP HEADER -->
+      <header class="sticky top-0 z-20 bg-white/90 backdrop-blur-md border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <a href="./index.html" class="md:hidden shrink-0">
+              <img src="./assets/img/logo-lang-xanh.png" alt="Logo Làng Xanh" class="h-9 w-auto object-contain" />
+            </a>
+            <div class="min-w-0">
+              <h2 class="text-base sm:text-lg font-extrabold text-slate-900 truncate">Chấm Điểm Các Bộ Phận</h2>
+              <p id="dept-progress-summary" class="text-xs text-slate-500 truncate">Đang tải danh sách...</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2 shrink-0">
+            <button type="button" data-connection-badge class="md:hidden"></button>
+            <button
+              type="button"
+              id="btn-refresh-data"
+              class="min-h-[40px] px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 transition cursor-pointer flex items-center gap-1.5"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+              </svg>
+              <span class="hidden sm:inline">Làm mới</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- PAGE BODY -->
+      <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 py-5 sm:py-7 space-y-5 flex-1">
+        <!-- Loading indicator -->
+        <div id="page-loading" class="hidden bg-blue-50 border border-blue-200 text-blue-700 px-4 py-3 rounded-xl text-sm font-medium flex items-center gap-2.5">
+          <span class="spinner spinner-dark"></span>
+          <span>Đang tải trạng thái chấm điểm ngày <strong data-date-iso></strong>...</span>
+        </div>
+
+        <!-- THANH ĐIỀU KHIỂN: NGÀY CHẤM, NGƯỜI CHẤM & BỘ LỌC -->
+        <section class="bg-white rounded-2xl border border-slate-200 p-4 space-y-3.5 shadow-sm">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+            <!-- Ngày chấm + nút test qua ngày mới -->
+            <div class="flex items-center gap-2 flex-wrap">
+              <label for="date-picker" class="text-xs font-bold uppercase tracking-wider text-slate-500">Ngày chấm:</label>
+              <input
+                id="date-picker"
+                type="date"
+                class="min-h-[40px] px-3 py-1.5 rounded-xl border border-slate-300 text-sm font-semibold text-slate-800 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+              />
+              <button
+                type="button"
+                id="btn-date-today"
+                class="min-h-[40px] px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer"
+              >
+                Hôm nay
+              </button>
+              <button
+                type="button"
+                id="btn-date-next"
+                class="min-h-[40px] px-3 py-1.5 rounded-xl text-xs font-bold bg-indigo-50 text-indigo-700 border border-indigo-200 hover:bg-indigo-100 transition cursor-pointer"
+                title="Kiểm tra cơ chế tự động mở sáng lại toàn bộ thẻ khi sang ngày mới"
+              >
+                +1 ngày (Thử ngày mới)
+              </button>
+            </div>
+
+            <!-- Tên người chấm -->
+            <div class="flex items-center gap-2">
+              <label for="scorer-name-input" class="text-xs font-semibold text-slate-500 shrink-0">Người chấm:</label>
+              <input
+                id="scorer-name-input"
+                type="text"
+                placeholder="VD: Nguyễn Văn A (QL Ca)"
+                class="min-h-[40px] w-full sm:w-56 px-3 py-1.5 rounded-xl border border-slate-200 text-sm bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+              />
+            </div>
+          </div>
+
+          <!-- Bộ lọc trạng thái -->
+          <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-3 flex-wrap">
+            <div class="flex items-center gap-2 flex-wrap" role="tablist" aria-label="Lọc bộ phận">
+              <button type="button" data-filter-btn="all">
+                Tất cả (<span id="filter-count-all">0</span>)
+              </button>
+              <button type="button" data-filter-btn="pending">
+                Chưa chấm (<span id="filter-count-pending">0</span>)
+              </button>
+              <button type="button" data-filter-btn="scored">
+                Đã chấm (<span id="filter-count-scored">0</span>)
+              </button>
+            </div>
+
+            <span class="text-xs text-slate-500">
+              <strong data-date-vn></strong> • <span data-date-iso class="font-mono"></span>
+            </span>
+          </div>
+        </section>
+
+        <!-- LƯỚI THẺ BỘ PHẬN (Mobile: 1 cột Card | Tablet/PC: 2-3 cột Grid) -->
+        <section id="departments-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 sm:gap-5">
+          <!-- Render động bởi assets/js/app.js -->
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- BOTTOM NAVIGATION (MOBILE < md) -->
+  <nav class="md:hidden fixed bottom-0 inset-x-0 bg-white border-t border-slate-200 z-30 safe-bottom shadow-[0_-4px_16px_rgba(15,23,42,0.06)]" aria-label="Điều hướng di động">
+    <div class="grid grid-cols-3 h-[68px]">
+      <a href="./index.html" class="nav-link-mobile text-slate-500 flex flex-col items-center justify-center gap-1 text-[11px] font-medium">
+        <span class="nav-icon-wrap w-10 h-7 rounded-full flex items-center justify-center transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+          </svg>
+        </span>
+        <span>Tổng quan</span>
+      </a>
+
+      <a href="./camera.html" class="nav-link-mobile text-slate-500 flex flex-col items-center justify-center gap-1 text-[11px] font-medium">
+        <span class="nav-icon-wrap w-10 h-7 rounded-full flex items-center justify-center transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
+          </svg>
+        </span>
+        <span>16 Camera</span>
+      </a>
+
+      <a href="./departments.html" class="nav-link-mobile is-active flex flex-col items-center justify-center gap-1 text-[11px] font-semibold">
+        <span class="nav-icon-wrap w-10 h-7 rounded-full flex items-center justify-center transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
+          </svg>
+        </span>
+        <span>Bộ Phận</span>
+      </a>
+    </div>
+  </nav>
+
+  <script src="./assets/js/config.js"></script>
+  <script src="./assets/js/api.js"></script>
+  <script src="./assets/js/app.js"></script>
+</body>
+</html>

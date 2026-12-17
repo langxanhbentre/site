@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Bảng Giám Sát &amp; Chấm Điểm Vận Hành – KDL Làng Xanh (16 Camera)</title>
+  <link rel="icon" type="image/png" href="./assets/img/logo-lang-xanh.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="./assets/css/custom.css" />
+</head>
+<body data-page="camera" class="bg-slate-50 text-slate-900 antialiased">
+
+  <div class="min-h-screen md:flex">
+    <!-- SIDEBAR (PC >= md) -->
+    <aside class="hidden md:flex md:flex-col md:w-64 md:fixed md:inset-y-0 bg-white border-r border-slate-200 z-30">
+      <div class="px-5 py-4 border-b border-slate-100">
+        <a href="./index.html" class="block">
+          <img src="./assets/img/logo-lang-xanh.png" alt="Logo KDL Làng Xanh" class="h-12 w-auto object-contain" />
+          <p class="text-[11px] text-slate-500 font-semibold mt-1.5">Chấm điểm vận hành • Google Sheets</p>
+        </a>
+      </div>
+
+      <nav class="flex-1 p-3.5 space-y-1.5" aria-label="Điều hướng chính">
+        <a href="./index.html" class="nav-link-desktop flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-50 transition">
+          <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+          </svg>
+          <span>Tổng quan</span>
+        </a>
+
+        <a href="./camera.html" class="nav-link-desktop is-active flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm text-slate-700 hover:bg-slate-50 transition">
+          <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
+          </svg>
+          <span>Chấm 16 Camera</span>
+        </a>
+
+        <a href="./departments.html" class="nav-link-desktop flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-50 transition">
+          <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
+          </svg>
+          <span>Chấm Bộ Phận</span>
+        </a>
+      </nav>
+
+      <div class="p-4 border-t border-slate-100 space-y-2.5">
+        <button type="button" data-connection-badge class="w-full justify-center"></button>
+        <p class="text-[11px] text-slate-400 text-center">Bấm nhãn trên để cấu hình API</p>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <div class="flex-1 md:pl-64 flex flex-col min-h-screen">
+      <!-- TOP HEADER -->
+      <header class="sticky top-0 z-20 bg-white/90 backdrop-blur-md border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <a href="./index.html" class="md:hidden shrink-0">
+              <img src="./assets/img/logo-lang-xanh.png" alt="Logo Làng Xanh" class="h-9 w-auto object-contain" />
+            </a>
+            <div class="min-w-0">
+              <p class="text-[11px] font-bold uppercase tracking-wider text-teal-700 truncate">
+                Bảng Giám Sát &amp; Chấm Điểm Vận Hành – KDL Làng Xanh
+              </p>
+              <p class="text-xs text-slate-500 truncate">
+                <span data-date-vn>Đang tải...</span> (<span data-date-iso class="font-semibold text-slate-700">----</span>)
+              </p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2 shrink-0">
+            <button type="button" data-connection-badge class="md:hidden"></button>
+            <div class="hidden sm:flex items-center gap-2">
+              <label for="scorer-name-input" class="text-xs font-semibold text-slate-500">Người chấm:</label>
+              <input
+                id="scorer-name-input"
+                type="text"
+                placeholder="Tên quản lý..."
+                class="min-h-[38px] w-40 px-3 py-1 rounded-xl border border-slate-200 text-xs bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-500"
+              />
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- PAGE BODY -->
+      <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 py-5 sm:py-6 flex-1">
+        <div id="page-loading" class="hidden mb-4 bg-teal-50 border border-teal-200 text-teal-800 px-4 py-3 rounded-xl text-sm font-medium flex items-center gap-2.5">
+          <span class="spinner spinner-dark"></span>
+          <span>Đang đồng bộ dữ liệu 16 Camera...</span>
+        </div>
+
+        <!-- VÙNG CHỨA MODULE 16 CAMERA (#camera-module-container) -->
+        <section id="camera-module-container" class="lx-container">
+          <!-- HEADER KDL LÀNG XANH -->
+          <div class="lx-header">
+            <div class="flex items-center gap-3.5">
+              <div class="hidden sm:flex bg-white rounded-xl px-3 py-1.5 shadow-sm shrink-0">
+                <img src="./assets/img/logo-lang-xanh.png" alt="Logo KDL Làng Xanh" class="h-10 w-auto object-contain" />
+              </div>
+              <div>
+                <h1>SỔ CHẤM ĐIỂM VẬN HÀNH TUẦN – KDL LÀNG XANH</h1>
+                <div class="subtitle" id="weekMeta">
+                  Khung giám sát: 16 Camera (HD_1Cham_diem_4_Ca) | Đang kết nối trực tiếp...
+                </div>
+              </div>
+            </div>
+
+            <div class="live-box">
+              <button
+                type="button"
+                id="btnToggleAutoRefresh"
+                class="min-h-[40px] px-3.5 py-2 rounded-xl text-xs font-bold bg-white/15 hover:bg-white/25 text-white border border-white/20 transition cursor-pointer inline-flex items-center gap-2"
+                title="Bật hoặc tạm dừng tự động tải lại mỗi 30 giây"
+              >
+                <span id="liveDot" class="live-dot"></span>
+                <span id="autoRefreshLabel">Tự động cập nhật (30s)</span>
+              </button>
+
+              <button
+                type="button"
+                id="btnCameraRefresh"
+                class="min-h-[40px] px-3.5 py-2 rounded-xl text-xs font-bold bg-white text-teal-800 hover:bg-teal-50 shadow-sm transition cursor-pointer inline-flex items-center gap-1.5"
+              >
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                </svg>
+                <span>Làm mới</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- BANNER LỖI (Ẩn khi bình thường) -->
+          <div class="error-banner" id="errorBanner" role="alert"></div>
+
+          <!-- THANH CHUYỂN TAB -->
+          <div class="nav-tabs" role="tablist" aria-label="Chế độ xem 16 Camera">
+            <button type="button" class="cam-tab-btn is-active" data-cam-tab="tabDashboard" role="tab" aria-selected="true">
+              <span>📊</span>
+              <span>Bảng Điểm &amp; Báo Cáo Ca</span>
+            </button>
+            <button type="button" class="cam-tab-btn" data-cam-tab="tabScoring" role="tab" aria-selected="false">
+              <span>✍️</span>
+              <span>Chấm Điểm Ca Mới (4 Hạng Mục)</span>
+            </button>
+            <button type="button" class="cam-tab-btn" data-cam-tab="tabCameras" role="tab" aria-selected="false">
+              <span>🎥</span>
+              <span>Sơ Đồ 16 Camera &amp; Barem</span>
+            </button>
+          </div>
+
+          <!-- ===============================================================
+               TAB 1: BẢNG ĐIỂM & BÁO CÁO CA (#tabDashboard)
+               =============================================================== -->
+          <div id="tabDashboard" class="space-y-5">
+            <!-- 4 KPI CARDS -->
+            <div class="kpi-grid">
+              <div class="kpi-card">
+                <div class="kpi-label">Điểm Trung Bình Toàn Khu (Tuần)</div>
+                <div class="kpi-value text-teal-700" id="kpiWeekAvg">-- / 10</div>
+                <div class="kpi-sub" id="kpiTotalShifts">Số ca đã chấm: --</div>
+              </div>
+
+              <div class="kpi-card">
+                <div class="kpi-label">Điểm Trung Bình Mới Nhất</div>
+                <div class="kpi-value text-blue-700" id="kpiLatestAvg">-- / 10</div>
+                <div class="kpi-sub" id="kpiLatestInfo">Ca mới nhất: --</div>
+              </div>
+
+              <div class="kpi-card">
+                <div class="kpi-label">Phong Độ Vận Hành Tuần</div>
+                <div class="kpi-value" id="kpiWeekPerf" style="font-size:1.3rem; margin-top:10px">--</div>
+                <div class="kpi-sub" id="kpiSelectedSum">Tổng điểm ca đang xem: -- / 40</div>
+              </div>
+
+              <div class="kpi-card">
+                <div class="kpi-label">Tồn Tại Chưa Hoàn Tất</div>
+                <div class="kpi-value" id="kpiPendingCount" style="color:var(--warn)">--</div>
+                <div class="kpi-sub" id="kpiLastUpdate">Cập nhật lúc: --</div>
+              </div>
+            </div>
+
+            <!-- TOOLBAR CHỌN CA CHI TIẾT -->
+            <div class="toolbar">
+              <div class="flex flex-wrap items-center gap-2.5">
+                <label for="shiftSelect" class="text-sm font-bold text-slate-700">Chọn ca xem chi tiết:</label>
+                <select
+                  id="shiftSelect"
+                  class="min-h-[42px] px-3.5 py-2 rounded-xl border border-slate-300 text-sm font-semibold text-slate-800 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-500 min-w-[230px]"
+                ></select>
+              </div>
+
+              <div class="flex items-center gap-2.5 flex-wrap">
+                <div class="badge-status bg-good" id="shiftBadge">Đang tải...</div>
+                <button
+                  type="button"
+                  id="btnQuickGoScore"
+                  class="min-h-[40px] px-4 py-2 rounded-xl text-xs font-bold text-white bg-teal-700 hover:bg-teal-800 transition cursor-pointer"
+                >
+                  + Chấm điểm ca mới
+                </button>
+              </div>
+            </div>
+
+            <!-- CHI TIẾT CHẤM ĐIỂM 4 HẠNG MỤC -->
+            <div class="section-title">
+              <span>CHI TIẾT CHẤM ĐIỂM 4 HẠNG MỤC</span>
+              <span class="text-xs font-medium text-slate-500">Điểm ca đang chọn (đối chiếu TB toàn sổ)</span>
+            </div>
+            <div class="cat-grid" id="categoriesGrid"></div>
+
+            <!-- GHI NHẬN ĐIỂM ĐẠT TỐT CỦA CA ĐANG CHỌN -->
+            <div id="goodPointsBox" class="hidden bg-emerald-50/80 border border-emerald-200 rounded-2xl p-4 sm:p-5">
+              <div class="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-emerald-800 mb-1.5">
+                <span>✓ Ghi nhận điểm đạt tốt (ca đang xem)</span>
+              </div>
+              <p id="goodPointsText" class="text-sm text-emerald-950 leading-relaxed"></p>
+            </div>
+
+            <!-- ĐẦU VIỆC XỬ LÝ NGAY & THỜI HẠN NGHIỆM THU -->
+            <div class="section-title">
+              <span>ĐẦU VIỆC XỬ LÝ NGAY &amp; THỜI HẠN NGHIỆM THU</span>
+              <span class="text-xs font-medium text-slate-500">Bấm nút trên thẻ để cập nhật trạng thái xử lý</span>
+            </div>
+            <div class="action-grid" id="actionsGrid"></div>
+
+            <!-- NHẬT KÝ CHẤM ĐIỂM CÁC CA TRONG TUẦN -->
+            <div class="section-title">
+              <span>NHẬT KÝ CHẤM ĐIỂM CÁC CA TRONG TUẦN</span>
+              <span class="text-xs font-medium text-slate-500">Bấm vào từng dòng để xem chi tiết ca đó</span>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>STT</th>
+                    <th>Ngày</th>
+                    <th>Thứ</th>
+                    <th>Ca chấm</th>
+                    <th>Giờ</th>
+                    <th>Hồ nước</th>
+                    <th>Khu Bếp</th>
+                    <th>Sân bãi</th>
+                    <th>4 Sảnh</th>
+                    <th>Tổng (/40)</th>
+                    <th>TB (/10)</th>
+                    <th>Xếp loại</th>
+                    <th>Khắc phục</th>
+                  </tr>
+                </thead>
+                <tbody id="shiftsTableBody">
+                  <tr>
+                    <td colspan="13" class="text-center text-slate-400 py-6">Đang tải nhật ký ca chấm...</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <!-- MẪU BÁO CÁO NHANH GỬI NHÓM ZALO -->
+            <div class="section-title">
+              <span>MẪU BÁO CÁO NHANH GỬI NHÓM ZALO</span>
+              <span class="text-xs font-medium text-slate-500">Tự động tổng hợp theo ca đang chọn</span>
+            </div>
+            <div class="report-box">
+              <div class="flex items-center justify-between gap-3 flex-wrap">
+                <span class="text-xs font-bold uppercase tracking-wider text-teal-300">
+                  Nội dung sẵn sàng dán vào nhóm Zalo vận hành
+                </span>
+                <button
+                  type="button"
+                  id="btnCopyZalo"
+                  class="min-h-[40px] px-4 py-2 rounded-xl text-xs font-bold bg-teal-500 hover:bg-teal-400 text-slate-950 transition cursor-pointer inline-flex items-center gap-1.5"
+                >
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                  </svg>
+                  <span>Copy gửi Zalo</span>
+                </button>
+              </div>
+              <div id="zaloReportText">Đang tạo mẫu báo cáo...</div>
+            </div>
+          </div>
+
+          <!-- ===============================================================
+               TAB 2: CHẤM ĐIỂM CA MỚI — 4 HẠNG MỤC (Nút bấm >= 48x48px)
+               =============================================================== -->
+          <div id="tabScoring" class="hidden space-y-5">
+            <!-- Thanh chọn ngày & 4 Ca chấm -->
+            <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 space-y-4 shadow-sm">
+              <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                <div class="flex flex-wrap items-center gap-2.5">
+                  <label for="camScoreDate" class="text-xs font-bold uppercase tracking-wider text-slate-500">Ngày chấm:</label>
+                  <input
+                    id="camScoreDate"
+                    type="date"
+                    class="min-h-[42px] px-3 py-1.5 rounded-xl border border-slate-300 text-sm font-semibold text-slate-800 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-500"
+                  />
+                  <label for="camScoreTime" class="text-xs font-bold uppercase tracking-wider text-slate-500 ml-1">Giờ:</label>
+                  <input
+                    id="camScoreTime"
+                    type="time"
+                    class="min-h-[42px] px-3 py-1.5 rounded-xl border border-slate-300 text-sm font-semibold text-slate-800 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-500"
+                  />
+                </div>
+
+                <div class="flex items-center gap-3 bg-teal-50 border border-teal-200 rounded-xl px-4 py-2.5">
+                  <div>
+                    <p class="text-[11px] font-bold uppercase text-teal-700">Tổng dự kiến</p>
+                    <p class="text-xl font-extrabold text-teal-900">
+                      <span id="scoreFormTotal">0</span><span class="text-xs font-semibold text-teal-600"> / 40</span>
+                      <span class="text-sm font-bold text-slate-600 ml-2">TB: <span id="scoreFormAvg">0.0</span>/10</span>
+                    </p>
+                  </div>
+                  <span id="scoreFormRankBadge" class="badge-status bg-warn">Chưa chọn đủ</span>
+                </div>
+              </div>
+
+              <!-- 4 Nút chọn Ca chấm -->
+              <div>
+                <p class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Chọn Ca chấm (4 Ca/ngày):</p>
+                <div id="camShiftButtons" class="flex flex-wrap gap-2"></div>
+              </div>
+            </div>
+
+            <!-- Trạng thái ca (nếu đã chấm sẽ làm mờ + hiện nút Chấm lại ca này) -->
+            <div id="camScoreFormWrap" class="space-y-4">
+              <!-- Lưới 4 thẻ Hạng Mục với nút chọn điểm 1..10 (>=48x48px) -->
+              <div id="camScoreCategoriesWrap" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+
+              <!-- Thông tin điểm đạt tốt & tồn tại xử lý ngay -->
+              <div class="bg-white rounded-2xl border border-slate-200 p-5 space-y-4 shadow-sm">
+                <h3 class="text-sm font-extrabold text-slate-900 uppercase tracking-wide">
+                  Ghi nhận Điểm đạt tốt &amp; Tồn tại cần xử lý
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div class="md:col-span-2">
+                    <label for="camGoodPointsInput" class="block text-xs font-semibold text-slate-600 mb-1.5">
+                      Ghi nhận điểm đạt tốt (Cột M trên Sheet)
+                    </label>
+                    <textarea
+                      id="camGoodPointsInput"
+                      rows="2"
+                      placeholder="VD: Đủ 16/16 camera lên hình ổn định; mặt nước hồ xanh trong; Sảnh B, C, E gọn sạch..."
+                      class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500"
+                    ></textarea>
+                  </div>
+                  <div class="md:col-span-2">
+                    <label for="camKhacPhucInput" class="block text-xs font-semibold text-slate-600 mb-1.5">
+                      Tồn tại &amp; Vị trí cần xử lý (Cột N trên Sheet)
+                    </label>
+                    <textarea
+                      id="camKhacPhucInput"
+                      rows="2"
+                      placeholder="VD: Sân Xe Điện (Ô 09) cần thu gọn bạt; Sảnh A (Ô 12) dời xe máy ra ngoài..."
+                      class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500"
+                    ></textarea>
+                  </div>
+                  <div class="md:col-span-2">
+                    <label for="camTrangThaiInput" class="block text-xs font-semibold text-slate-600 mb-1.5">
+                      Trạng thái khắc phục (Cột O trên Sheet)
+                    </label>
+                    <select
+                      id="camTrangThaiInput"
+                      class="w-full min-h-[44px] px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-teal-500"
+                    >
+                      <option value="Chờ xử lý">Chờ xử lý</option>
+                      <option value="Cần xử lý">Cần xử lý</option>
+                      <option value="Đã hoàn tất">Đã hoàn tất</option>
+                    </select>
+                  </div>
+                </div>
+
+                <!-- Nút lưu / chấm lại -->
+                <div id="camScoreSubmitBar" class="pt-3 border-t border-slate-100 flex items-center justify-between gap-3 flex-wrap"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ===============================================================
+               TAB 3: SƠ ĐỒ 16 CAMERA & BAREM (#tabCameras)
+               =============================================================== -->
+          <div id="tabCameras" class="hidden space-y-5">
+            <!-- Bảng đối chiếu 16 Camera chuẩn theo code gốc -->
+            <div class="section-title">
+              <span>SƠ ĐỒ ĐỐI CHIẾU 16 CAMERA GIÁM SÁT (HD_1Cham_diem_4_Ca)</span>
+              <span class="text-xs font-medium text-slate-500">Dùng để đối chiếu khu vực khi chấm qua ảnh chụp màn hình 16 ô camera</span>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Ô số</th>
+                    <th>Tên Camera Hiện Tại</th>
+                    <th>Đầu - Kênh</th>
+                    <th>Khu vực / Vị trí quan sát</th>
+                    <th>Phân loại Hàng Chức Năng</th>
+                    <th>Vị trí Chuẩn Hóa Mới</th>
+                    <th>Bộ phận Phụ Trách</th>
+                  </tr>
+                </thead>
+                <tbody id="camerasTableBody">
+                  <tr>
+                    <td colspan="7" class="text-center text-slate-400 py-6">Đang tải sơ đồ camera...</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Barem tiêu chí chi tiết từ tab So_Do_16_Cam_Barem -->
+            <div class="section-title">
+              <span>B. TIÊU CHÍ BAREM CHẤM ĐIỂM VẬN HÀNH (THANG ĐIỂM 10 / HẠNG MỤC)</span>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>STT</th>
+                    <th>Hạng mục đánh giá</th>
+                    <th>Điểm tối đa</th>
+                    <th>Tiêu chí chấm điểm chi tiết</th>
+                    <th>Trọng số</th>
+                    <th>Lỗi vi phạm thường gặp</th>
+                    <th>Hướng dẫn khắc phục &amp; Tổ phụ trách</th>
+                  </tr>
+                </thead>
+                <tbody id="baremTableBody">
+                  <tr>
+                    <td colspan="7" class="text-center text-slate-400 py-6">Đang tải tiêu chí barem từ Google Sheet...</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- BOTTOM NAVIGATION (MOBILE < md) -->
+  <nav class="md:hidden fixed bottom-0 inset-x-0 bg-white border-t border-slate-200 z-30 safe-bottom shadow-[0_-4px_16px_rgba(15,23,42,0.06)]" aria-label="Điều hướng di động">
+    <div class="grid grid-cols-3 h-[68px]">
+      <a href="./index.html" class="nav-link-mobile text-slate-500 flex flex-col items-center justify-center gap-1 text-[11px] font-medium">
+        <span class="nav-icon-wrap w-10 h-7 rounded-full flex items-center justify-center transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+          </svg>
+        </span>
+        <span>Tổng quan</span>
+      </a>
+
+      <a href="./camera.html" class="nav-link-mobile is-active flex flex-col items-center justify-center gap-1 text-[11px] font-semibold">
+        <span class="nav-icon-wrap w-10 h-7 rounded-full flex items-center justify-center transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
+          </svg>
+        </span>
+        <span>16 Camera</span>
+      </a>
+
+      <a href="./departments.html" class="nav-link-mobile text-slate-500 flex flex-col items-center justify-center gap-1 text-[11px] font-medium">
+        <span class="nav-icon-wrap w-10 h-7 rounded-full flex items-center justify-center transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
+          </svg>
+        </span>
+        <span>Bộ Phận</span>
+      </a>
+    </div>
+  </nav>
+
+  <script src="./assets/js/config.js"></script>
+  <script src="./assets/js/api.js"></script>
+  <script src="./assets/js/app.js"></script>
+  <script src="./assets/js/camera-module.js"></script>
+</body>
+</html>
